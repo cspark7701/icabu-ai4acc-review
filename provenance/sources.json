@@ -193,6 +193,11 @@
       "JKPS template and special-issue deadline verification before submission"
     ],
     "local_checks": {
+      "workstation_build": {
+        "command": "make",
+        "execution": "Author reported success on the workstation.",
+        "verification": "Final LaTeX log records 13 pages in build/manuscript.pdf. Section 1 is the introduction. All 26 cited keys resolve. Final LaTeX and BibTeX logs show no citation, reference, bibliography or overfull-box warnings."
+      },
       "source": "Citation keys all present and unique; excluded unpublished leads not cited; saved file contents checked against prepared text; git diff --check passes.",
       "build": {
         "requested": [
@@ -202,7 +207,7 @@
         "status": "Blocked before execution by command sandbox: bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted",
         "fallback": "pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=/tmp manuscript.tex",
         "bibliography": "bibtex /tmp/manuscript blocked by same sandbox error",
-        "pdf": "Tracked build/manuscript.pdf remains previous draft; /tmp/manuscript.pdf is a syntax/layout check with unresolved citations, not a release artifact."
+        "pdf": "At the time of the sandbox attempt, the tracked PDF was the previous draft; /tmp/manuscript.pdf is a syntax/layout check with unresolved citations, not a release artifact."
       }
     }
   }

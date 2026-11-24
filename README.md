@@ -65,10 +65,8 @@ Run `make` from this directory to produce `build/manuscript.pdf` using pdflatex
 and BibTeX. The current layout is generic; switch to the JKPS template before
 submission.
 
-The full rebuild is currently blocked by a command-sandbox infrastructure
-error. A pdflatex-only check in `/tmp` succeeds, but cannot resolve citations
-without BibTeX. **`build/manuscript.pdf` is still the previous draft.**
-See the build-check record in `tasks/README.md`.
+The [current PDF](build/manuscript.pdf) includes the introduction and all 26
+bibliography entries. See the [build check](tasks/README.md#build-check-2026-11-25).
 
 ## Authorship
 

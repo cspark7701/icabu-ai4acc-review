@@ -69,5 +69,8 @@ A separate pdflatex check to `/tmp` compiled the revised text successfully;
 the initially overfull commit-hash line was shortened. Citation warnings
 remain in this temporary PDF because BibTeX could not run. All source citation
 keys resolve to unique bibliography entries, and `git diff --check` passes.
-The tracked `build/manuscript.pdf` remains the previous draft. A full `make`
-build, bibliography check and final layout check are still required.
+The author subsequently ran `make` successfully on the workstation. The final
+log records 13 pages in `build/manuscript.pdf`. The auxiliary file records the
+introduction as Section 1 and resolves all 26 cited keys. BibTeX used
+`references.bib` with `unsrt.bst`. The final logs contain no citation,
+cross-reference, bibliography, or overfull-box warnings.
