@@ -7,7 +7,8 @@ Tutorial and Mini-Hackathon**.
 ## Purpose and Structure
 
 A review paper for the ICABU 2026 special issue of the Journal of the Korean
-Physical Society (JKPS). It has three parts:
+Physical Society (JKPS). An introduction establishes the motivation, scope and
+organization, followed by three main parts:
 
 1. **Review of AI applications for particle accelerators:** surrogates,
    Bayesian optimization, reinforcement learning, virtual diagnostics and
@@ -21,23 +22,35 @@ Physical Society (JKPS). It has three parts:
 
 ## Status
 
-First draft (2026-11-25), about 3,500 words, 11 pages in the generic article
-layout. Red `TODO` marks in the PDF show missing or unverified items: the
-completeness of the Korean survey, several KOMAC papers awaiting author
-verification, the RAON proceeding's public status, and the event outcomes
-(attendance, teams, final leaderboard). See [tasks/README.md](tasks/README.md).
+Revised working draft (2026-11-25). The requested order is preserved:
+international AI applications, Korean accelerator studies, then the
+19 November tutorial and mini-hackathon. Korean cases now distinguish
+simulation, beam measurements and equipment-signal analysis. Three verified
+KOMAC journal papers were added; the 2023 LEBT metadata and the overview
+publication year were corrected, and Osprey now cites its published article.
+Unverified proceedings claims are excluded from the published-study table.
+
+The Korean survey remains selective. Participant attendance, team counts,
+leaderboard and feedback still need event records. Red TODOs mark these gaps,
+public RAON proceedings, and authorship/funding inputs.
 
 ## Sources
 
-- References: only entries verified on 2026-11-25 are cited; see
-  `provenance/sources.json`. Unverified leads are tracked as tasks.
+- References: publisher checks and inherited verification are distinguished in
+  `provenance/sources.json` under `revision_audit`. Unverified leads are tracked
+  as tasks and excluded from scientific conclusions.
 - Event material: `/home/cspark/Work/schools/ai4acc-mini-hackathon` at commit
-  `0c1a1dd359f1889790f5317291ca49cfb0c1933d` (clean). Table 3 and Figure 2 are
+  `0c1a1dd359f1889790f5317291ca49cfb0c1933d` (clean). The reference-controller table and trajectory figure are
   organizer pre-event results, not participant results.
 - Figures in `figures/` are copies of the hackathon images, with hashes in
   `provenance/sources.json`.
-- No RAON-confidential data is used. RAON work is described only through
-  its LINAC2026 contribution, pending confirmation that it is public.
+- No RAON-confidential data is used. A public RAON conference listing was
+  located, but the draft makes no result claims pending a published paper.
+- The benchmark is synthetic response-matrix transport. Track 2's supplied
+  reference is hand-coded feedback; Track 3 uses a fixed GP with zero
+  exploration weight. The paper keeps track labels separate from algorithms.
+- No new benchmark runs were performed. Scores are transcribed organizer
+  summaries, and are not participant outcomes or repeated training trials.
 
 ## Files
 
@@ -51,6 +64,11 @@ verification, the RAON proceeding's public status, and the event outcomes
 Run `make` from this directory to produce `build/manuscript.pdf` using pdflatex
 and BibTeX. The current layout is generic; switch to the JKPS template before
 submission.
+
+The full rebuild is currently blocked by a command-sandbox infrastructure
+error. A pdflatex-only check in `/tmp` succeeds, but cannot resolve citations
+without BibTeX. **`build/manuscript.pdf` is still the previous draft.**
+See the build-check record in `tasks/README.md`.
 
 ## Authorship
 

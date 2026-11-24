@@ -1,7 +1,7 @@
 % Bibliography for icabu-ai4acc-review.
-% Every entry below was checked against a primary or bibliographic source on
-% 2026-11-25 (see provenance/sources.json). Unverified leads are listed in
-% tasks/README.md and are NOT cited until verified.
+% Original verification claims are retained in provenance/sources.json.
+% The revision audit records publisher checks and excludes unpublished leads.
+% Stable citation keys are kept where a preprint is replaced by its journal article.
 
 % ---------------------------------------------------------------- Reviews
 @misc{edelen_2018,
@@ -109,13 +109,11 @@
 }
 
 % ---------------------------------------------------------------- Agentic AI
-@misc{hellert_osprey_2025,
+@article{hellert_osprey_2025,
   author = {Hellert, Thorsten and Montenegro, Jo{\~a}o and Sulc, Antonin},
-  title = {Osprey: Production-Ready Agentic {AI} for Safety-Critical Control Systems},
-  year = {2025},
-  eprint = {2508.15066}, archivePrefix = {arXiv},
-  doi = {10.48550/arXiv.2508.15066},
-  note = {Version 3, December 2025}
+  title = {Osprey: Production-ready agentic {AI} for safety-critical control systems},
+  journal = {APL Machine Learning}, volume = {4}, number = {1},
+  pages = {016103}, year = {2026}, doi = {10.1063/5.0306302}
 }
 
 % ---------------------------------------------------------------- Korea: overview
@@ -124,8 +122,7 @@
   title = {Accelerator science in {Korea}: current challenges and future opportunities},
   journal = {Journal of the Korean Physical Society}, volume = {88}, number = {6},
   pages = {617--624}, doi = {10.1007/s40042-025-01546-9},
-  year = {2026},
-  note = {Publication year to be confirmed (online first 2025)}
+  year = {2026}
 }
 
 % ---------------------------------------------------------------- Korea: KOMAC
@@ -138,18 +135,18 @@
 }
 
 @article{kim_jkps_2023,
-  author = {Kim, D.-H. and Kim, H.-S. and Kwon, H.-J. and Lee, S.-H. and Yun, S.-P. and Kim, S.-G. and Yu, Y.-G. and Dang, J.-J.},
+  author = {Kim, Dong-Hwan and Kim, Han-Sung and Kwon, Hyeok-Jung and Lee, Seung-Hyun and Yun, Sang-Pil and Kim, Seung-Geun and Yu, Yong-Gyun and Dang, Jeong-Jeung},
   title = {Deep neural network-based prediction for low-energy beam transport tuning},
   journal = {Journal of the Korean Physical Society}, volume = {83},
-  pages = {647}, year = {2023},
-  note = {Special Issue on ICABU 2022. Page range and author list differ between sources; verify against the journal}
+  pages = {647--653}, year = {2023}, doi = {10.1007/s40042-023-00848-0}
 }
 
-@inproceedings{kim_ipac2023,
-  author = {Kim, D.-H. and others},
+@misc{kim_ipac2023,
+  author = {Kim, Dong-Hwan and Lee, Seunghyun and Kwon, Hyeok-Jung and Kim, Han-Sung and Yun, Sang-Pil},
   title = {Reinforcement learning-based beam orbit correction for the {KOMAC} linac},
-  booktitle = {Proceedings of IPAC'23}, address = {Venice, Italy},
-  year = {2023}, note = {Paper THPL030; JACoW DOI to be confirmed}
+  year = {2023}, howpublished = {IPAC2023 contribution THPL030},
+  url = {https://indico.jacow.org/event/41/contributions/2729/},
+  note = {Unpublished contribution according to JACoW reference search; not cited in the manuscript}
 }
 
 @misc{kim_icabu2023,
@@ -194,4 +191,42 @@
   title = {{AI} Tutorial Session for Accelerators \& Mini-Hackathon},
   year = {2026}, howpublished = {KOMAC/KAERI, 19 November 2026},
   url = {https://indico.korea.ac.kr/event/114/}
+}
+
+
+% ---------------------------------------------------------------- Verified additions (revision 2026-11-25)
+@article{edelen_huang_2024,
+  author = {Edelen, Auralee and Huang, Xiaobiao},
+  title = {Machine Learning for Design and Control of Particle Accelerators: A Look Backward and Forward},
+  journal = {Annual Review of Nuclear and Particle Science}, volume = {74},
+  pages = {557--581}, year = {2024}, doi = {10.1146/annurev-nucl-121423-100719}
+}
+
+@article{kim_jkps_2021,
+  author = {Kim, Dong-Hwan and Lim, Soobin and Chung, Kyoung-Jae and Hwang, Yong-Seok and Kim, Han-Sung and Dang, Jeong-Jeung and Lee, Seung-Hyun and Choe, Kyumin and Jung, Won-Hyeok and Kwon, Hyeok-Jung},
+  title = {Validation of neural networks model based on beam dynamics simulation for an automated control in high-intensity proton injector},
+  journal = {Journal of the Korean Physical Society}, volume = {78},
+  pages = {1185--1190}, year = {2021}, doi = {10.1007/s40042-021-00193-0}
+}
+
+@article{kim_dtq_2025,
+  author = {Kim, Dong-Hwan and Kim, Han-Sung and Kwon, Hyeok-Jung and Yu, Yonggyun and Lee, Geunhyoeng},
+  title = {Deep learning-based anomaly detection in Drift Tube Quadrupole operation for the {KOMAC LINAC}},
+  journal = {Journal of Nuclear Science and Technology}, volume = {62}, number = {8},
+  pages = {709--714}, year = {2025}, doi = {10.1080/00223131.2025.2464742},
+  note = {Author spelling follows the publisher record}
+}
+
+@article{kim_tcvae_2025,
+  author = {Kim, Gi-Hu and Jeong, Hae-Seong and Kim, Han-Sung and Kwon, Hyeok-Jung and Kim, Dong-Hwan},
+  title = {Anomaly detection in {KOMAC} high-power systems using transformer-based conditional variational autoencoder},
+  journal = {Journal of the Korean Physical Society}, volume = {87}, number = {7},
+  pages = {883--891}, year = {2025}, doi = {10.1007/s40042-025-01339-0}
+}
+
+@article{kim_2026_correction,
+  author = {Kim, Seongyeol and Gonzalez-Aguilera, Juan Pablo and Roussel, Ryan and Kim, Gyujin and Edelen, Auralee and Cho, Myung-Hoon and Kim, Young-Kee and Shim, Chi Hyun and Heo, Hoon and Yang, Haeryong},
+  title = {Correction: Deployment and validation of predictive 6-dimensional beam diagnostics through generative reconstruction with standard accelerator elements},
+  journal = {Scientific Reports}, volume = {16}, pages = {7380},
+  year = {2026}, doi = {10.1038/s41598-026-39155-6}
 }

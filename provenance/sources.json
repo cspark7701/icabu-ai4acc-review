@@ -64,5 +64,146 @@
       "JKPS 78 (2021) KOMAC LEBT neural-network control"
     ]
   },
-  "confidentiality": "No RAON-confidential data used."
+  "confidentiality": "No RAON-confidential data used.",
+  "revision_audit": {
+    "date": "2026-11-25",
+    "scope": "First manuscript revision: international methods, Korean primary-source case studies, and event materials. No new simulations, model training, benchmark evaluation or physical experiments.",
+    "prior_record": "Original reference_verification is retained as a historical record; the statuses below supersede it for this revision.",
+    "event_checkout": {
+      "commit": "0c1a1dd359f1889790f5317291ca49cfb0c1933d",
+      "verification": "Read .git/HEAD and .git/refs/heads/main; git status --short was empty. git rev-parse failed because of a sandbox infrastructure error.",
+      "additional_files_inspected": [
+        "src/environment.py",
+        "src/controllers.py",
+        "src/benchmark.py",
+        "notebooks/Single_Notebook_Beam_Orbit_Predictor_Participant.ipynb"
+      ],
+      "availability": "README states organizer/instructor access only; commit is not a public archival identifier."
+    },
+    "source_checks": [
+      {
+        "key": "edelen_huang_2024",
+        "url": "https://doi.org/10.1146/annurev-nucl-121423-100719",
+        "evidence": "Publisher search record confirms authors, volume 74, pages 557-581 (2024). Replaces the cited 2018 preprint overview."
+      },
+      {
+        "key": "kim_jkps_2021",
+        "url": "https://link.springer.com/article/10.1007/s40042-021-00193-0",
+        "evidence": "Publisher page: title, all authors, volume 78, pages 1185-1190, 2021; abstract supports simulation-trained model and cross-validation."
+      },
+      {
+        "key": "kim_jkps_2023",
+        "url": "https://link.springer.com/article/10.1007/s40042-023-00848-0",
+        "evidence": "Publisher page resolves full author list and pages 647-653; abstract supports simulation-trained regression and fluorescence-monitor study."
+      },
+      {
+        "key": "kim_tcvae_2025",
+        "url": "https://link.springer.com/article/10.1007/s40042-025-01339-0",
+        "evidence": "Publisher page confirms authors, volume 87, pages 883-891, 2025, waveform systems and evaluation approach."
+      },
+      {
+        "key": "kim_dtq_2025",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/00223131.2025.2464742",
+        "evidence": "Publisher search extract confirms authors as displayed, volume 62(8), pages 709-714, 2025. Direct full-text retrieval returned 403; detailed numerical claims are not added. A later publisher search returned the abstract confirming the LSTM autoencoder and equipment-operation data; no numerical warning-time claim is used."
+      },
+      {
+        "key": "kim_linac2022",
+        "url": "https://proceedings.jacow.org/linac2022/papers/thpori02.pdf",
+        "evidence": "Published proceedings text distinguishes test-stand measurements from simulated 100 MeV orbit prediction."
+      },
+      {
+        "key": "oh_jsr_2024",
+        "url": "https://journals.iucr.org/s/issues/2024/04/00/kam5001/",
+        "evidence": "Publisher article verifies authors, pages, DOI and GP-assisted candidate evaluation in lattice design."
+      },
+      {
+        "key": "park_suk_chung_jkps",
+        "url": "https://link.springer.com/article/10.1007/s40042-025-01546-9",
+        "evidence": "Publisher page confirms 2026 issue year, volume 88, pages 617-624; online publication 17 December 2025."
+      },
+      {
+        "key": "hellert_osprey_2025",
+        "url": "https://als-apg.github.io/osprey/v2026.9.0b1/index.html",
+        "additional_url": "https://als.lbl.gov/accelerator-physics-group-publications/",
+        "evidence": "Author-maintained documentation and laboratory publication list give published APL Machine Learning 4, 016103 (2026), DOI 10.1063/5.0306302. Stable key retained."
+      },
+      {
+        "key": "kim_2025",
+        "url": "https://doi.org/10.1038/s41598-025-26954-6",
+        "evidence": "A later publisher search returned the article record and text: authors, volume 15, article 43049 (2025), PAL-XFEL experiment, independent downstream measurements excluded from reconstruction training. Updated article flags a 2026 correction."
+      },
+      {
+        "key": "kim_2026_correction",
+        "url": "https://www.nature.com/articles/s41598-026-39155-6",
+        "evidence": "Publisher correction: Scientific Reports 16, 7380, 20 February 2026; lattice-conversion inconsistencies led to corrected simulations, reconstruction, analysis, figures and table. Added explicit citation and qualitative discussion; no numerical beam parameters copied."
+      }
+    ],
+    "excluded_from_citations": [
+      {
+        "key": "kim_ipac2023",
+        "url": "https://refs.jacow.org/author/show/589344?direction=asc&page=1&sort=r.cache",
+        "additional_url": "https://indico.jacow.org/event/41/contributions/2729/",
+        "reason": "JACoW search record labels THPL030 unpublished; event listing alone does not establish published proceedings."
+      },
+      {
+        "key": "kim_icabu2023",
+        "reason": "Presentation citation replaced by the verified 2025 journal article; no independent publication claim."
+      },
+      {
+        "key": "park_linac2026",
+        "url": "https://indico.jacow.org/event/117/contributions/15468/",
+        "reason": "Public conference abstract located. Full published proceedings and released content not verified; no RAON results claimed."
+      },
+      {
+        "key": "edelen_2018",
+        "reason": "Use published 2024 review in the text instead of preprint-only overview."
+      }
+    ],
+    "retained_prior_verification": [
+      "edelen_prab_2020",
+      "duris_2020",
+      "roussel_2021",
+      "kain_prab_2020",
+      "kaiser_control_2024",
+      "emma_2018",
+      "roussel_2023",
+      "roussel_2024",
+      "tennant_2020",
+      "ivanov_agapov_2020",
+      "raissi_2019",
+      "cheetah_2024",
+      "jutrack_2024",
+      "icabu_2026",
+      "ai4acc_tutorial_2026"
+    ],
+    "verification_limitations": "Initial PAL-XFEL direct retrieval failed, but later publisher searches returned the article and correction texts. Event page retrieval failed; program description relies on organizer repository and user-supplied event context. Survey remains selective; participant outcomes have not been audited.",
+    "benchmark_corrections": [
+      "Analytic response matrix is a synthetic teaching model, not quadrupole tracking.",
+      "Track 2 reference contains hand-coded feedback, zero learned weights and no demonstrated training.",
+      "Track 3 GP fits 300 training rows, uses kappa=0 and is not updated online; uncertainty-driven exploration is not demonstrated.",
+      "Reference table and tournament numbers are transcribed summaries, not independently rerun measurements.",
+      "Shared seeds are not repeated training trials; offline budgets differ; no general superiority claim.",
+      "Measurement noise sets a scale rather than a strict lower bound on individual noisy RMS observations."
+    ],
+    "pending": [
+      "Broader Korean primary-source coverage",
+      "Participant attendance, submissions, leaderboard and feedback",
+      "Public RAON proceedings",
+      "Authorship, funding, permissions",
+      "JKPS template and special-issue deadline verification before submission"
+    ],
+    "local_checks": {
+      "source": "Citation keys all present and unique; excluded unpublished leads not cited; saved file contents checked against prepared text; git diff --check passes.",
+      "build": {
+        "requested": [
+          "make",
+          "make all"
+        ],
+        "status": "Blocked before execution by command sandbox: bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted",
+        "fallback": "pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=/tmp manuscript.tex",
+        "bibliography": "bibtex /tmp/manuscript blocked by same sandbox error",
+        "pdf": "Tracked build/manuscript.pdf remains previous draft; /tmp/manuscript.pdf is a syntax/layout check with unresolved citations, not a release artifact."
+      }
+    }
+  }
 }
