@@ -1,0 +1,175 @@
+# LaTeX compilation artifacts
+# Track LaTeX sources (*.tex), bibliographies (*.bib), and PDFs (*.pdf) only;
+# every other file produced by pdflatex, BibTeX, or common packages is ignored.
+
+## Core LaTeX/pdfLaTeX
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+*.dvi
+*.xdv
+*-converted-to.*
+*.eps-converted-to.pdf
+
+## Bibliography (BibTeX/Biber); *.bib sources stay tracked
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+## Build tools
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+*.rubbercache
+rubber.cache
+latex.out/
+
+## Auxiliary files from common packages
+# algorithms
+*.alg
+*.loa
+# beamer
+*.nav
+*.pre
+*.snm
+*.vrb
+# changes
+*.soc
+# cprotect
+*.cpt
+# endnotes
+*.ent
+# fixme / todonotes
+*.lox
+*.tdo
+# glossaries / acronyms / nomenclature
+*.acn
+*.acr
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.ist
+*.lzo
+*.lzs
+*.slg
+*.slo
+*.sls
+*.nlg
+*.nlo
+*.nls
+# hyperref
+*.brf
+# index (makeidx, xindy)
+*.idx
+*.ilg
+*.ind
+*.xdy
+# listings
+*.lol
+# minitoc / multitoc
+*.maf
+*.mlf
+*.mlt
+*.mtc[0-9]*
+*.slf[0-9]*
+*.slt[0-9]*
+*.stc[0-9]*
+*.mtc
+*.mtc0
+# minted
+_minted*/
+*.pyg
+# pythontex
+*.pytxcode
+pythontex-files-*/
+# tcolorbox
+*.listing
+# thmtools / ntheorem
+*.thm
+# TikZ / pgfplots externalization
+*.auxlock
+*.dpth
+*.md5
+*.figlist
+*.makefile
+*.dep
+# titletoc
+*.ptc
+# xcolor / xypic / misc
+*.xyc
+*.xyd
+*.upa
+*.upb
+*.cut
+*.end
+*.loe
+*.spl
+*.sta
+*.wrt
+*.xref
+*.4ct
+*.4tc
+*.idv
+*.lg
+*.trc
+*.tmp
+
+## Editor backups of LaTeX files
+*.bak
+*.sav
+*.backup
+*.tex~
+*.bib~
+
+# Generated build and temporary directories
+# build/ is ignored except the compiled manuscript (*.pdf) and any
+# *.tex or *.bib placed there; other build outputs stay untracked.
+build/*
+!build/*.tex
+!build/*.pdf
+!build/*.bib
+_build/
+tmp/
+temp/
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Editor and operating-system files
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

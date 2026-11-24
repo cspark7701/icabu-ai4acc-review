@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "recorded": "2026-11-25",
+  "event_repository": {
+    "path": "/home/cspark/Work/schools/ai4acc-mini-hackathon",
+    "commit": "0c1a1dd359f1889790f5317291ca49cfb0c1933d",
+    "dirty_files": 0,
+    "files_used": [
+      "README.md",
+      "docs/Announcement_EN.md",
+      "docs/MULTI_AGENT_TOURNAMENT_REPORT3.md",
+      "lecture_notes/Lecture_1_AI_ML_Foundations_and_Control_Notes.md",
+      "img/beamline.png",
+      "img/benchmark_trajectories.png"
+    ],
+    "excluded": "dist/wandb.apikey and other credentials were not read or copied"
+  },
+  "figures": {
+    "figures/hackathon_beamline.png": {
+      "source": "img/beamline.png",
+      "sha256": "7852daa7ed48f191ae38732792da1461e04417b8b1048e2f92eec3d147191f03"
+    },
+    "figures/hackathon_reference_trajectories.png": {
+      "source": "img/benchmark_trajectories.png",
+      "sha256": "763a8b2fdbd31dc394cef7ac13f1ace869eb9d922673100b337005fd75e0a038",
+      "note": "Organizer pre-event single-seed example"
+    }
+  },
+  "reference_verification": {
+    "date": "2026-11-25",
+    "method": "Web search of publisher, arXiv, JACoW and repository records; reused entries previously checked in the sibling paper bibliographies",
+    "verified": [
+      "edelen_2018",
+      "edelen_prab_2020",
+      "duris_2020",
+      "roussel_2021",
+      "kain_prab_2020",
+      "kaiser_control_2024",
+      "emma_2018",
+      "roussel_2023",
+      "roussel_2024",
+      "tennant_2020",
+      "ivanov_agapov_2020",
+      "raissi_2019",
+      "cheetah_2024",
+      "jutrack_2024",
+      "hellert_osprey_2025",
+      "kim_linac2022",
+      "kim_icabu2023",
+      "kim_2025",
+      "oh_jsr_2024",
+      "icabu_2026",
+      "ai4acc_tutorial_2026"
+    ],
+    "partially_verified": {
+      "park_suk_chung_jkps": "Year not confirmed",
+      "kim_jkps_2023": "Page 647 vs 654 and author list differ between sources",
+      "kim_ipac2023": "Listing confirmed; JACoW DOI not confirmed",
+      "park_linac2026": "Author's own LINAC2026 contribution; publication not confirmed"
+    },
+    "pending_not_cited": [
+      "JNST 62(8) 2025 KOMAC DTQ anomaly detection",
+      "JKPS 87(7) KOMAC T-CVAE anomaly detection",
+      "JKPS 78 (2021) KOMAC LEBT neural-network control"
+    ]
+  },
+  "confidentiality": "No RAON-confidential data used."
+}

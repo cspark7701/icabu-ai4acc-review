@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\title{Artificial Intelligence for Particle Accelerators: A Review with Applications in the Korean Accelerator Community and Report of the 2026 AI Tutorial and Mini-Hackathon}
+\author{Chong Shik Park\\Department of Accelerator Science and Center for Accelerator Research\\Korea University, Sejong, 30019 Republic of Korea}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}\small First working draft (25 November 2026). Red TODO marks identify items that must be verified or supplied before submission. Co-authors to be confirmed.\end{center}
+
+\begin{abstract}
+Machine learning has become a practical tool for particle-accelerator modeling, tuning, diagnostics and operations. We review the main classes of application: fast surrogate models, Bayesian optimization, reinforcement learning and learned control, virtual diagnostics and phase-space reconstruction, anomaly detection, physics-informed and differentiable modeling, and agentic systems built on large language models. We then survey published artificial-intelligence (AI) activities at Korean accelerator facilities, including orbit correction and anomaly detection at the Korea Multi-purpose Accelerator Complex (KOMAC), generative six-dimensional phase-space reconstruction at PAL-XFEL, Gaussian-process-assisted lattice optimization for Korea-4GSR, and surrogate-based reinforcement learning for the RAON low-energy beam transport. Finally, we report the AI Tutorial Session for Accelerators and Mini-Hackathon held at KOMAC on 19 November 2026, whose closed-loop orbit-alignment benchmark compared a linear response-matrix controller, surrogate inversion, a learned feedback policy and Bayesian optimization under identical conditions. The benchmark illustrates a recurring lesson of the field: an accurate physical model, explicit actuator limits and fair evaluation protocols matter as much as the choice of learning algorithm.
+\end{abstract}
+
+% =====================================================================
+\section{AI Applications for Particle Accelerators}\label{sec:review}
+
+Particle accelerators are high-dimensional, nonlinear systems controlled through many magnets, radio-frequency (RF) stations and diagnostics. Their operation combines detailed physical models with empirical tuning, because magnet errors, drifts and collective effects make the model of a real machine imperfect. Machine learning (ML) offers tools for both parts of this problem: learned models that approximate expensive simulations or unmeasured quantities, and data-efficient algorithms that adjust a machine using measurements. A 2018 community white paper, prepared after an ICFA workshop at SLAC, identified these opportunities across modeling, optimization, diagnostics and anomaly detection~\cite{edelen_2018}. Since then many of them have been demonstrated on operating machines. This section summarizes the main application classes and the evidence that supports them, with emphasis on the methods most relevant to the Korean activities in Section~\ref{sec:korea} and the tutorial in Section~\ref{sec:tutorial}.
+
+\subsection{Surrogate models and digital twins}
+High-fidelity beam-dynamics codes resolve space charge, nonlinear fields and particle loss, but a single calculation can take seconds to hours. A surrogate model is a regression model, often a neural network, trained on simulation or measurement data to reproduce selected outputs of the full calculation at a small fraction of its cost. Edelen et al.\ showed that neural-network surrogates trained on beam-dynamics simulations can accelerate multiobjective optimization of accelerator systems by orders of magnitude~\cite{edelen_prab_2020}. Fast surrogates make it possible to explore parameter spaces, compute sensitivities and run optimizers or controllers in real time.
+
+A surrogate is only as reliable as its training domain. Outside the sampled parameter range, or when the physical machine differs from the simulated one, its predictions can be wrong without warning. Calibration of the underlying simulation against measurements, explicit domain checks and independent validation on held-out cases are therefore part of any surrogate-based workflow.
+
+\subsection{Bayesian optimization and sample-efficient tuning}
+Online tuning must reach good settings with few machine measurements, because each measurement costs beam time. Bayesian optimization (BO) addresses this by fitting a probabilistic model, typically a Gaussian process, to the measurements collected so far, and choosing the next setting with an acquisition function that balances exploration and exploitation. At the Linac Coherent Light Source, Duris et al.\ used Gaussian-process BO to maximize x-ray pulse energy by adjusting groups of quadrupoles, with model hyperparameters derived from archived scans, and reported better performance than the Nelder--Mead simplex method used in routine operation~\cite{duris_2020}. Roussel et al.\ extended BO to constrained exploration of accelerator parameter spaces, mapping the beam response while respecting measurement constraints and limiting large jumps in the inputs~\cite{roussel_2021}. The Gaussian-process uncertainty that guides these methods is also useful information for operators: it indicates where the model is poorly constrained.
+
+\subsection{Reinforcement learning and learned control}
+Reinforcement learning (RL) trains a policy that maps observations to actions by maximizing a reward through interaction with an environment. Once trained, a policy can act in a single step without repeated online optimization. Kain et al.\ demonstrated sample-efficient RL for trajectory steering at CERN~\cite{kain_prab_2020}. Kaiser et al.\ compared RL-trained optimizers with Bayesian optimization for online tuning, in simulation and at the ARES linear accelerator~\cite{kaiser_control_2024}. A recurring practical issue is the transfer from simulation to the machine: a policy trained on an inaccurate model inherits its errors. Fair comparisons with conventional response-matrix correction under the same observations, action limits and measurement budgets are needed before a learned controller can be preferred.
+
+\subsection{Virtual diagnostics and phase-space reconstruction}
+Many important beam properties, such as the longitudinal phase space or the full six-dimensional (6D) distribution, can only be measured with invasive or slow diagnostics. Virtual diagnostics predict such quantities from non-invasive signals. Emma et al.\ trained ML models to predict the longitudinal phase space from non-destructive linac and beam measurements, validated in simulation for FACET-II and experimentally at the LCLS~\cite{emma_2018}. Phase-space reconstruction has advanced further by combining neural-network representations of the beam distribution with differentiable particle tracking~\cite{roussel_2023}. The generative phase-space reconstruction method recovers 6D distributions from experimental measurements made with standard accelerator elements~\cite{roussel_2024}. These approaches reduce the need for dedicated diagnostics, but the reconstruction remains constrained only by what the measurements contain; distinct distributions can fit the same projections.
+
+\subsection{Anomaly detection and machine protection}
+Unplanned downtime from faults in RF systems, power supplies and superconducting cavities reduces the availability of user facilities. Supervised classifiers and unsupervised methods such as autoencoders learn the normal behavior of signals and flag deviations. At the CEBAF accelerator, Tennant et al.\ used ML to identify the faulted superconducting cavity and classify the fault type in near real time, replacing manual post-mortem analysis~\cite{tennant_2020}. Such systems support, but do not replace, hard-wired machine-protection interlocks.
+
+\subsection{Physics-informed and differentiable modeling}
+Physical structure can be built into learned models in several ways. Ivanov and Agapov represented beam transport with polynomial neural networks and imposed symplectic regularization~\cite{ivanov_agapov_2020}. Physics-informed neural networks constrain a learned solution with the residual of its governing differential equations~\cite{raissi_2019}. Differentiable simulation codes take the complementary approach of making the physics model itself differentiable: Cheetah implements high-speed, differentiable beam dynamics in PyTorch~\cite{cheetah_2024}, and JuTrack provides automatic differentiation for accelerator modeling and particle tracking in Julia~\cite{jutrack_2024}. Gradients obtained from such codes support optimization, model calibration and phase-space reconstruction without a separately trained surrogate.
+
+\subsection{Agentic AI and large language models}
+The most recent development is the use of large language models (LLMs) as agents that plan and execute multi-step tasks with software tools. Osprey is a framework for deploying agentic AI in large, safety-critical facility operations, developed at Lawrence Berkeley National Laboratory~\cite{hellert_osprey_2025}. Agentic systems can connect operator requests in natural language to control-system APIs, simulation codes and logbooks, but safe deployment requires explicit guardrails, human approval for consequential actions and auditable records of every step.
+
+\subsection{Common challenges}
+Across these applications several challenges recur. Training data must cover the operating domain, and the gap between simulation and the real machine must be measured, not assumed. Model uncertainty should be quantified and communicated, particularly when a model guides machine actions. Results must be reproducible: the data, model versions and evaluation protocols need to be recorded. Comparisons between ML methods and conventional techniques require matched conditions, repeated trials and baselines that are not artificially weakened. Finally, adoption depends on infrastructure (data archiving, control-system interfaces, computing) and on training people who understand both accelerator physics and machine learning.
+
+% =====================================================================
+\section{AI Activities in the Korean Accelerator Community}\label{sec:korea}
+
+Korea operates several large accelerator facilities: the PLS-II synchrotron light source and the PAL-XFEL free-electron laser at the Pohang Accelerator Laboratory (PAL), the 100~MeV proton linac at KOMAC in Gyeongju, and the RAON heavy-ion accelerator of the Institute for Basic Science; a fourth-generation storage ring, Korea-4GSR, is being developed~\cite{park_suk_chung_jkps}. This section surveys AI and ML applications at these facilities that have appeared in journals and conference proceedings. Table~\ref{tab:korea} summarizes the activities found.
+\todo{Survey is incomplete. Confirm with PAL (PLS-II, PAL-XFEL, Korea-4GSR), KOMAC, IBS (RAON), KAERI, KIRAMS and medical-accelerator groups whether further published or ongoing AI work should be included, and obtain permission for unpublished work.}
+
+\begin{table}[htbp]\centering\small
+\caption{Published AI/ML activities at Korean accelerator facilities identified in this survey. Status reflects the cited sources only.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}}\toprule
+Facility & Application & Method & Source\\\midrule
+KOMAC & LEBT orbit correction at the proton injector test stand; orbit prediction in the 100~MeV beamline & Deep neural network; time-series model & \cite{kim_linac2022}\\
+KOMAC & LEBT tuning prediction & Deep neural network & \cite{kim_jkps_2023}\\
+KOMAC & Linac orbit correction & Reinforcement learning on a beam-physics simulator & \cite{kim_ipac2023}\\
+KOMAC & Drift-tube-quadrupole power-supply anomaly detection & Autoencoder & \cite{kim_icabu2023}\\
+PAL-XFEL & 6D phase-space reconstruction at the bunch-compressor entrance & Generative reconstruction with differentiable tracking & \cite{kim_2025}\\
+Korea-4GSR & Nonlinear lattice optimization & MOGA and multi-generation Gaussian-process optimization & \cite{oh_jsr_2024}\\
+RAON & LEBT orbit correction & Calibrated surrogate and RL & \cite{park_linac2026}\\\bottomrule
+\end{tabular}\label{tab:korea}
+\end{table}
+
+\subsection{KOMAC proton linac}
+KOMAC has the most extensive published program of ML applications among Korean facilities. Kim et al.\ applied a deep neural network to correct the beam orbit in the low-energy beam transport (LEBT) of the proton injector test stand, where the orbit must be controlled for matching into the radio-frequency quadrupole (RFQ) to minimize beam loss, and studied a time-series model to predict the beam orbit in the 100~MeV beamline~\cite{kim_linac2022}. Neural-network prediction for LEBT tuning was reported in the special issue of the Journal of the Korean Physical Society for ICABU 2022~\cite{kim_jkps_2023}. The group then formulated linac orbit correction as an RL problem, with a training environment built on a beam-physics simulator~\cite{kim_ipac2023}.
+
+KOMAC has also applied ML to equipment reliability. An autoencoder-based method was developed to detect anomalies in the drift-tube-quadrupole power supplies of the 20~MeV drift-tube linac before they trigger beam shutdowns~\cite{kim_icabu2023}.
+\todo{Add and cite after verifying authors: the Journal of Nuclear Science and Technology paper on deep-learning anomaly detection for drift-tube-quadrupole operation (vol.~62, no.~8, 2025), and the JKPS paper on transformer-based conditional variational autoencoders for high-voltage converter modulator and klystron waveforms (vol.~87, no.~7). Also verify the 2021 JKPS (vol.~78) paper on neural-network LEBT control for the KOMAC RFQ.}
+
+\subsection{Pohang Accelerator Laboratory}
+At PAL-XFEL, Kim et al.\ deployed generative phase-space reconstruction to obtain the 6D distribution of the electron beam at the entrance of a bunch compressor using standard accelerator elements, and validated its predictions with independent measurements at the compressor and in the downstream beamline~\cite{kim_2025}. The work, carried out with the developers of the reconstruction method~\cite{roussel_2024}, is an example of an international collaboration bringing an AI diagnostic to a Korean user facility.
+
+For the Korea-4GSR storage ring, Oh et al.\ introduced a self-adaptive crossover parameter for a multi-objective genetic algorithm and applied a multi-generation Gaussian-process optimization method to the nonlinear lattice design, improving on-momentum and off-momentum dynamic apertures~\cite{oh_jsr_2024}. Gaussian-process surrogates of the objective, as in that method, bridge classical evolutionary optimization and the Bayesian methods of Section~\ref{sec:review}.
+\todo{Check for published AI/ML applications at PLS-II operation (orbit feedback, injection, top-up) and PAL-XFEL tuning; none were identified in this survey.}
+
+\subsection{RAON heavy-ion accelerator}
+For the RAON low-energy beam transport, Park et al.\ developed orbit correction with a reinforcement-learning agent trained on a surrogate of a calibrated beam-dynamics model~\cite{park_linac2026}. The work highlights the role of calibration: the agreement between a surrogate and its simulation code does not guarantee agreement with the machine when the calibration of steering magnets is uncertain.
+\todo{Describe only results released in the LINAC2026 proceedings (or other public sources); confirm publication status and institutional clearance. Mention the machine-neutral software framework only if it has been publicly released.}
+
+\subsection{Observations}
+The activities surveyed share several features. Most applications address beam steering and orbit correction in low-energy sections, where the problem is well posed, measurements are available and errors are tolerable during development. Several groups have progressed from supervised surrogates to RL. Equipment anomaly detection has been established at KOMAC. Advanced diagnostics at PAL-XFEL have been developed through international collaboration. Compared with the international literature, fewer published studies address online Bayesian optimization at operating facilities, and no shared Korean datasets or benchmarks were identified. Common data infrastructure, open benchmarks and training programs could help groups at different facilities build on each other's work; the tutorial described in the next section was organized partly with this aim.
+\todo{Confirm these observations with facility contacts before submission.}
+
+% =====================================================================
+\section{AI Tutorial Session and Mini-Hackathon, 19 November 2026}\label{sec:tutorial}
+
+\subsection{Program}
+The AI Tutorial Session for Accelerators and Mini-Hackathon was held on 19 November 2026 at KOMAC/KAERI in Gyeongju~\cite{ai4acc_tutorial_2026}, the day after ICABU 2026 (16--18 November)~\cite{icabu_2026}. It was aimed at undergraduate and graduate students and postdoctoral researchers in accelerator physics and technology. The full-day program consisted of two lectures in the morning and a hands-on hackathon in the afternoon (Table~\ref{tab:program}). In Lecture~1, C.~S.~Park (Korea University) covered the foundations of AI/ML and closed-loop control for accelerators: the orbit response matrix and its singular-value decomposition, neural surrogate models and their validation, RL and Bayesian optimization. In Lecture~2, T.~Hellert (Lawrence Berkeley National Laboratory) presented agentic AI for accelerator research and applications of the Osprey framework~\cite{hellert_osprey_2025}.
+\todo{Number of registered and attending participants, and their affiliations (universities and institutes).}
+
+\begin{table}[htbp]\centering\small
+\caption{Program of the tutorial session and mini-hackathon (KST).}
+\begin{tabular}{lp{0.68\linewidth}}\toprule
+Time & Session\\\midrule
+09:00--09:10 & Welcome, orientation and setup check\\
+09:10--10:30 & Lecture 1: AI/ML foundations and closed-loop control for particle accelerators (C.~S.~Park)\\
+10:40--12:00 & Lecture 2: Agentic AI for accelerator research: Osprey applications (T.~Hellert)\\
+13:30--16:30 & Mini-hackathon: beam orbit alignment benchmark challenge\\
+16:30--17:00 & Leaderboard review, awards and closing\\\bottomrule
+\end{tabular}\label{tab:program}
+\end{table}
+
+The hackathon environment was distributed as a Docker container that ran a Jupyter notebook on any operating system, so participants needed no local installation beyond Docker. Benchmark results were logged automatically to a shared Weights~\&~Biases project, which served as a live leaderboard in the room; participants did not need their own accounts.
+
+\subsection{Benchmark design}
+The challenge was to steer an off-axis beam back to the nominal axis in a simplified single-pass transport line of about 15~m, with alternating focusing and defocusing quadrupoles, three horizontal and three vertical correctors, and twelve beam position monitors (BPMs) (Fig.~\ref{fig:beamline}). The environment followed the Gymnasium interface used in RL research, so that all controllers interacted with it in the same way.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/hackathon_beamline.png}
+\caption{Layout of the hackathon beamline: horizontal and vertical correctors (HCM, VCM), focusing and defocusing quadrupoles (QF, QD) and twelve BPMs.}\label{fig:beamline}
+\end{figure}
+
+The linear response of BPM $j$ at position $s_j$ to corrector $i$ at $s_i$ was modeled as
+\begin{equation}
+R_{ij}=\frac{1.2\,\sin\bigl(2\pi\cdot0.18\,(s_j-s_i)\bigr)}{1+0.05\,(s_j-s_i)}\quad(s_j>s_i),\qquad R_{ij}=0\ \text{otherwise},
+\end{equation}
+with $s$ in metres, so that a corrector moves the orbit only at downstream BPMs. Three effects made the problem more realistic than a linear inversion. First, the corrector field saturates with total current $I$ as $B(I)=I-0.015\,I^3$ (in units where $B=I$ for small currents). Second, each BPM reading carries Gaussian noise of 0.010~mm. Third, each control step was limited to $\pm0.8$~A within a total range of $\pm5$~A. The initial orbit was produced by unknown kicks at all six corrector locations, drawn uniformly in $\pm2.5$~A for each episode, giving initial RMS orbit errors of 0.93--3.59~mm on the evaluation seeds. Cancelling these kicks requires currents up to about 2.8~A, where saturation is significant, and at least three to four steps.
+
+An episode succeeded when the RMS orbit over the twelve BPMs fell below 0.030~mm within 50 steps. Each controller was evaluated on the same 30 seeds. A successful seed $k$ that converged in $n_k$ steps to a final RMS orbit $\mathrm{RMS}_k$ scored
+\begin{equation}
+s_k=400+300\max\Bigl(0,\frac{20-n_k}{19}\Bigr)+300\,\mathrm{clip}\Bigl(\frac{\ln(0.030/\mathrm{RMS}_k)}{\ln(0.030/0.010)},0,1\Bigr),
+\end{equation}
+and a failed seed scored zero; the official score was the mean of $s_k$ over the 30 seeds (maximum 1000). The three terms reward robustness first, then speed (full points for one step, none after 20) and finally precision (full points at the 0.010~mm noise floor).
+
+\subsection{Tracks and reference controllers}
+The notebook contained a fixed baseline and three tracks for participants to improve:
+\begin{itemize}
+\item Baseline~0: a classical controller using the singular-value-decomposition pseudo-inverse of the linear response matrix.
+\item Track~1 (Baseline~1): a forward surrogate, linear ridge regression or a multilayer perceptron, trained on offline data and inverted with a bounded quasi-Newton optimizer (L-BFGS-B), so that a more accurate surrogate gives better corrections.
+\item Track~2: a closed-loop feedback policy, where participants could tune the gain, compensate saturation using the measured total currents and shape the reward.
+\item Track~3: a Bayesian-optimization controller with a Gaussian-process model and a lower-confidence-bound acquisition function.
+\end{itemize}
+Table~\ref{tab:reference} lists the scores of the reference controllers supplied to participants, measured by the organizers before the event, and Fig.~\ref{fig:trajectories} shows an example episode. All four reached the target on every seed; they differed in speed and precision. Bayesian optimization led with 3.6 steps on average and a final RMS orbit of 0.0136~mm, while the reference feedback policy needed 10.8 steps.
+
+\begin{table}[htbp]\centering\small
+\caption{Organizers' pre-event reference results on the 30 evaluation seeds (benchmark repository commit \texttt{0c1a1dd}). These are not participant results.}
+\begin{tabular}{lrrrr}\toprule
+Controller & Success & Mean steps & Final RMS [mm] & Score\\\midrule
+Track 3: Bayesian optimization & 100\% & 3.6 & 0.0136 & 878.4\\
+Track 1: MLP surrogate inversion & 100\% & 4.0 & 0.0197 & 779.2\\
+Baseline 0: linear SVD & 100\% & 9.4 & 0.0235 & 635.3\\
+Track 2: reference feedback policy & 100\% & 10.8 & 0.0256 & 590.6\\\bottomrule
+\end{tabular}\label{tab:reference}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/hackathon_reference_trajectories.png}
+\caption{Example episode with the reference controllers: BPM readings before and after correction (left) and RMS orbit versus control step (right), with the 0.030~mm target. Organizer pre-event result for a single seed.}\label{fig:trajectories}
+\end{figure}
+
+\subsection{Testing the benchmark with AI agents}
+Before the event, the organizers tested the benchmark with autonomous AI coding agents acting as competitors, each modifying its own copy of the notebook. In one such tournament with ten agents, the highest score, 923.7, came from a Track~2 policy that inverted the cubic saturation exactly with Newton iterations on the total corrector current, converging in 3.67 steps on average to 0.0110~mm, close to the noise floor. Several other agents settled on the Bayesian-optimization reference. These tests checked that the benchmark could be solved within the step and noise limits, exposed weaknesses in the participant instructions and gave the organizers realistic target scores. They also showed that an agent's own analysis can be wrong: the tournament report overstated the accuracy of the default surrogate, which a later independent check corrected. Agent-generated results therefore need the same verification as human ones.
+
+\subsection{Outcomes}
+\todo{Number of teams; final leaderboard (top scores and the tracks and approaches used, from the W\&B project export); comparison with the reference scores; awards; participant feedback.}
+
+\subsection{Lessons}
+The benchmark and its reference solutions illustrate four points from Section~\ref{sec:review}. First, physics knowledge pays: modeling the saturation of the total corrector current gave about 100 points more than the best plain pseudo-inverse controller in the organizers' tests. Second, a surrogate must be judged by its held-out error. The default MLP had a holdout RMSE of about 0.109~mm, worse than the linear ridge model (0.082~mm), while a smaller, well-trained network reached 0.012~mm; closed-loop feedback hides part of a model's error, but precise landings require an accurate model. Third, the uncertainty estimate of a Gaussian process is useful information: with 300 training shots, Bayesian optimization led the reference controllers. Fourth, hardware limits set hard floors: the 0.8~A step limit sets a minimum of three to four steps on most seeds, and the 0.010~mm noise sets the precision floor. Among robust controllers, method choice changed the score by tens of percent, not orders of magnitude.
+
+% =====================================================================
+\section{Summary and Outlook}
+AI methods are now established tools for accelerator modeling, tuning, diagnostics and reliability, and agentic systems are beginning to connect them with facility operations. In Korea, published applications span orbit correction and anomaly detection at KOMAC, generative phase-space diagnostics at PAL-XFEL, Gaussian-process-assisted lattice design for Korea-4GSR and surrogate-based RL at RAON. The 2026 tutorial and mini-hackathon offered students and young researchers a shared, reproducible benchmark on which surrogate inversion, learned feedback, Bayesian optimization and a linear baseline could be compared under the same conditions. Future steps for the community include shared datasets and benchmarks drawn from Korean facilities, common software and data infrastructure, regular training events, and validation of AI methods on operating machines against well-tuned conventional baselines.
+\todo{Revise the outlook after the survey and event outcomes are complete.}
+
+\section*{Acknowledgments}
+\todo{Thank T.~Hellert for Lecture~2, KOMAC/KAERI for hosting, the ICABU 2026 organizers, and the participants; add funding information.}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
